@@ -1,0 +1,37 @@
+
+AGING BIOMARKER DISCOVERY PROJECT SUMMARY
+========================================
+
+Dataset Summary
+---------------
+Total genes analyzed          : 54713
+Total samples                 : 53
+
+Differential Expression
+-----------------------
+Significant genes             : 395
+Upregulated genes             : 348
+Downregulated genes           : 47
+
+Machine Learning
+----------------
+Random Forest Accuracy        : 0.4615
+
+Functional Enrichment
+---------------------
+Significant pathways          : 19
+
+Protein Interaction
+-------------------
+Hub genes identified          : 61
+
+Final Biomarkers
+----------------
+Final biomarkers identified   : 395
+
+Top Biomarker
+-------------
+Gene                         : MYLPF
+Biomarker Score              : 4.498
+
+Project completed successfully.
