@@ -1,0 +1,7 @@
+Quality Control Report
+======================
+
+Expression matrix shape: (57773, 54)
+Missing values: 0
+Duplicate gene IDs: 0
+Genes with zero expression: 559
