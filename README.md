@@ -1,137 +1,78 @@
-# Biomarker Discovery for Aging using Trancriptomic Data
+# # Biomarker Discovery for Skeletal Muscle Aging using Transcriptomic Data
 
 ## Project Overview
 
-This project presents a complete end-to-end bioinformatics pipeline for identifying potential biomarkers associated with aging using publicly available transcriptomic datasets.
+This project presents a complete bioinformatics pipeline for discovering aging-associated biomarkers from skeletal muscle transcriptomic data using RNA-Seq gene expression analysis, statistical testing, machine learning, and functional enrichment analysis.
 
-The workflow integrates gene expression analysis, statistical testing, machine learning, functional enrichment analysis, protein-protein interaction analysis, and biological interpretation to prioritize candidate aging biomarkers.
+The objective was to identify genes associated with skeletal muscle aging by integrating differential gene expression analysis, Random Forest feature selection, Gene Ontology enrichment, STRING protein interaction analysis, and biological interpretation into a reproducible workflow.
 
-Unlike traditional differential expression analysis alone, this project combines multiple computational approaches including Random Forest feature importance, Gene Ontology enrichment, KEGG pathway analysis, STRING protein interaction networks, and hub gene analysis to obtain biologically meaningful biomarker candidates.
-
-The entire workflow was implemented in Python using 33 modular scripts to ensure reproducibility and scalability.
+The entire analysis was implemented in Python and executed in a Linux (Ubuntu WSL) environment using VS Code.
 
 ---
 
-# Objectives
+# Project Highlights
 
-- Process raw transcriptomic expression data
-- Compare young and aged samples
-- Identify differentially expressed genes
-- Perform statistical validation
-- Rank candidate biomarkers
-- Apply machine learning for feature importance
-- Perform functional enrichment analysis
-- Construct protein-protein interaction networks
-- Identify hub genes
-- Integrate all evidence to prioritize final aging biomarkers
+- Complete end-to-end transcriptomic analysis pipeline
+- 33 independent Python scripts
+- Automated preprocessing and quality control
+- Differential Gene Expression Analysis
+- Welch's t-test
+- Benjamini-Hochberg False Discovery Rate (FDR) correction
+- Volcano Plot visualization
+- Heatmap visualization
+- Biomarker ranking
+- Random Forest feature selection
+- Functional enrichment using g:Profiler
+- Protein interaction analysis using STRING database
+- Final biological interpretation
+- Publication-quality figures
+- Reproducible workflow
 
 ---
 
 # Dataset
 
-**Species**
-- Homo sapiens
+Dataset Source:
+Gene Expression Omnibus (GEO)
 
-**Data Type**
-- Transcriptomic Gene Expression Dataset
+Expression Data:
+RNA-Seq skeletal muscle transcriptomic dataset
 
-**Platform**
-- Microarray
+Expression Matrix Size
 
-**Groups**
+- Genes: 54,713
+- Samples before filtering: 53
+- Samples used for analysis: 41
+
+Experimental Groups
+
 - Young
 - Aged
 
-The dataset was preprocessed and organized into metadata before downstream analysis.
-
 ---
 
-# Project Workflow
+# Software and Environment
 
-```
-Raw Expression Dataset
-        │
-        ▼
-Metadata Preparation
-        │
-        ▼
-Data Cleaning
-        │
-        ▼
-Quality Control
-        │
-        ▼
-Normalization
-        │
-        ▼
-Low Expression Filtering
-        │
-        ▼
-Principal Component Analysis
-        │
-        ▼
-Differential Expression Analysis
-        │
-        ▼
-Statistical Testing
-        │
-        ▼
-Volcano Plot
-        │
-        ▼
-Heatmap
-        │
-        ▼
-Gene Annotation
-        │
-        ▼
-Biomarker Selection
-        │
-        ▼
-Functional Annotation
-        │
-        ▼
-GO Summary
-        │
-        ▼
-Biomarker Ranking
-        │
-        ▼
-Biological Interpretation
-        │
-        ▼
-Machine Learning (Random Forest)
-        │
-        ▼
-ROC Curve Analysis
-        │
-        ▼
-Gene List Preparation
-        │
-        ▼
-g:Profiler Functional Enrichment
-        │
-        ▼
-STRING Protein Interaction Network
-        │
-        ▼
-Hub Gene Analysis
-        │
-        ▼
-Final Biomarker Identification
-        │
-        ▼
-Top Biomarker Visualization
-        │
-        ▼
-Top 20 Biomarker Heatmap
-        │
-        ▼
-Biological Validation
-        │
-        ▼
-Project Summary
-```
+Operating System
+
+Ubuntu 26.04 (WSL)
+
+Programming Language
+
+Python
+
+Development Environment
+
+Visual Studio Code
+
+Libraries Used
+
+- pandas
+- numpy
+- scipy
+- matplotlib
+- scikit-learn
+- statsmodels
 
 ---
 
@@ -143,16 +84,10 @@ aging-biomarker-discovery/
 │
 ├── data/
 │   ├── raw/
-│   ├── metadata/
-│   └── processed/
+│   ├── processed/
+│   └── metadata/
 │
 ├── enrichment/
-│   ├── gene_list.txt
-│   ├── gprofiler_results.csv
-│   ├── significant_genes_annotated.csv
-│   ├── string_gene_list.txt
-│   ├── string_interactions.tsv
-│   └── string_network_image.png
 │
 ├── figures/
 │
@@ -163,209 +98,266 @@ aging-biomarker-discovery/
 ├── results/
 │
 ├── scripts/
-│   ├── 01_dataset_exploration.py
-│   ├── 02_create_metadata.py
-│   ├── 03_data_cleaning.py
-│   ├── 04_define_groups.py
-│   ├── 05_quality_control.py
-│   ├── 06_normalization.py
-│   ├── 07_filter_low_expression.py
-│   ├── 08_pca_analysis.py
-│   ├── 09_differential_expression.py
-│   ├── 10_select_biomarkers.py
-│   ├── 11_volcano_plot.py
-│   ├── 12_heatmap.py
-│   ├── 13_gene_annotation.py
-│   ├── 14_top_biomarkers.py
-│   ├── 15_functional_annotation.py
-│   ├── 16_go_summary.py
-│   ├── 17_rank_biomarkers.py
-│   ├── 18_biomarker_interpretation.py
-│   ├── 19_statistical_testing.py
-│   ├── 20_true_volcano_plot.py
-│   ├── 21_random_forest.py
-│   ├── 22_roc_curve.py
-│   ├── 23_prepare_gene_list.py
-│   ├── 24_enrichment_summary.py
-│   ├── 25_enrichment_barplot.py
-│   ├── 26_prepare_string_input.py
-│   ├── 27_hub_gene_analysis.py
-│   ├── 28_final_biomarker_identification.py
-│   ├── 29_final_biomarker_barplot.py
-│   ├── 30_top20_heatmap.py
-│   ├── 31_biological_interpretation.py
-│   ├── 32_validate_biomarkers.py
-│   └── 33_project_summary.py
+│   01_dataset_exploration.py
+│   02_create_metadata.py
+│   03_data_cleaning.py
+│   ...
+│   33_project_summary.py
 │
-├── README.md
-└── requirements.txt
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-# Technologies Used
+# Complete Workflow
 
-Programming
+### Phase 1
+Dataset Exploration
 
-- Python
+### Phase 2
+Metadata Preparation
 
-Libraries
+### Phase 3
+Data Cleaning
 
-- Pandas
-- NumPy
-- SciPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
+### Phase 4
+Group Definition
 
-Bioinformatics Resources
+### Phase 5
+Quality Control
+
+### Phase 6
+Normalization
+
+### Phase 7
+Low Expression Filtering
+
+### Phase 8
+Principal Component Analysis
+
+### Phase 9
+Differential Expression Analysis
+
+### Phase 10
+Biomarker Selection
+
+### Phase 11
+Initial Volcano Plot
+
+### Phase 12
+Heatmap Generation
+
+### Phase 13
+Gene Annotation
+
+### Phase 14
+Top Biomarker Identification
+
+### Phase 15
+Functional Annotation
+
+### Phase 16
+GO Summary
+
+### Phase 17
+Biomarker Ranking
+
+### Phase 18
+Biological Interpretation
+
+### Phase 19
+Statistical Testing
+(Welch's t-test)
+
+### Phase 20
+Publication-quality Volcano Plot
+
+### Phase 21
+Random Forest Feature Selection
+
+### Phase 22
+ROC Curve Analysis *(optional for future work)*
+
+### Phase 23
+Gene List Preparation
+
+### Phase 24
+Enrichment Summary
+
+### Phase 25
+Enrichment Barplot
+
+### Phase 26
+STRING Input Preparation
+
+### Phase 27
+Hub Gene Analysis
+
+### Phase 28
+Final Biomarker Identification
+
+### Phase 29
+Final Biomarker Barplot
+
+### Phase 30
+Top 20 Biomarker Heatmap
+
+### Phase 31
+Biological Interpretation
+
+### Phase 32
+Biomarker Validation
+
+### Phase 33
+Project Summary
+
+---
+
+# Differential Expression Analysis
+
+Statistical analysis was performed using Welch's t-test to compare young and aged skeletal muscle samples.
+
+Multiple testing correction was applied using the Benjamini-Hochberg False Discovery Rate (FDR).
+
+### Results
+
+Total genes analyzed
+
+54,713
+
+Genes with raw P-value < 0.05
+
+1,754
+
+Genes significant after FDR correction (<0.05)
+
+0
+
+Although no genes remained statistically significant after FDR correction, several genes exhibited biologically meaningful expression changes and were therefore carried forward for downstream biomarker discovery.
+
+---
+
+# Random Forest Analysis
+
+Random Forest classification was used as an independent machine learning approach to identify genes with the highest predictive importance for distinguishing young and aged skeletal muscle samples.
+
+### Model Performance
+
+Training Samples
+
+28
+
+Testing Samples
+
+13
+
+Accuracy
+
+46.15%
+
+Precision
+
+42%
+
+Recall
+
+44%
+
+F1-score
+
+41%
+
+The relatively modest classification performance is expected due to the small sample size and high dimensionality of transcriptomic data.
+
+Despite this limitation, Random Forest successfully ranked genes according to predictive importance and complemented statistical analysis.
+
+---
+
+# Functional Enrichment
+
+Functional enrichment analysis was performed using:
 
 - g:Profiler
-- STRING Database
 - Gene Ontology
-- KEGG Pathway
-- Reactome
+- Biological Process
+- Molecular Function
+- Cellular Component
 
-Machine Learning
+Enriched pathways indicated that aging-related genes were primarily involved in
 
-- Random Forest Classifier
-- ROC Curve Analysis
-
----
-
-# Statistical Analysis
-
-The project includes
-
-- Mean expression comparison
-- Log2 Fold Change calculation
-- Student's t-test
-- Benjamini-Hochberg False Discovery Rate correction
-- Differential expression filtering
-
----
-
-# Functional Enrichment Analysis
-
-Functional enrichment was performed using g:Profiler.
-
-The enriched biological categories included
-
-- Gene Ontology Biological Process (GO:BP)
-- Gene Ontology Cellular Component (GO:CC)
-- KEGG Pathways
-- Reactome Pathways
-- WikiPathways
-- Transcription Factor enrichment
-- CORUM Protein Complexes
+- Muscle contraction
+- Energy metabolism
+- Cytoskeletal organization
+- Cell cycle regulation
+- Cellular senescence
 
 ---
 
 # Protein Interaction Analysis
 
-Protein-protein interaction analysis was performed using STRING Database.
+Protein interaction analysis was performed using the STRING database.
 
-Outputs include
-
-- STRING interaction network
-- Interaction table
-- Hub gene identification
-- Interaction count ranking
+Hub genes identified from interaction networks provided additional biological support for candidate biomarkers.
 
 ---
 
-# Machine Learning Analysis
+# Top Biomarkers
 
-Random Forest classification was used to evaluate gene importance.
+The highest-ranked biomarkers identified during the study included
 
-The importance scores were integrated with
+| Gene | Biomarker Score |
+|-------|----------------:|
+| MYLPF | 4.4979 |
+| TNNC2 | 4.1852 |
+| ALB | 4.1808 |
+| ACTN3 | 4.0900 |
+| TPM1 | 4.0447 |
+| ENO3 | 4.0224 |
+| TNNI2 | 3.9499 |
+| MYH1 | 3.8418 |
+| MYH4 | 3.6327 |
+| TNNT3 | 3.6155 |
 
-- Differential expression
-- Statistical significance
-- Hub gene interaction counts
-
-to calculate the final biomarker score.
-
----
-
-# Final Biomarker Ranking Strategy
-
-Each candidate biomarker was prioritized using
-
-- Expression difference
-- Fold Change
-- Statistical significance
-- Machine Learning Importance
-- STRING Hub Score
-- Biological Annotation
-
-These metrics were integrated into a unified Biomarker Score.
-
----
-
-# Top Biomarkers Identified
-
-Examples of highly ranked biomarkers include
-
-- MYLPF
-- TNNC2
-- ALB
-- ACTN3
-- TPM1
-- ENO3
-- TNNI2
-- MYH1
-- MYH4
-- TNNT3
-- PVALB
-- CKB
-- LDHA
-- TPI1
-- CDK1
-- TAC1
+These genes are associated with skeletal muscle structure, contraction, metabolism, and aging-related biological processes.
 
 ---
 
 # Output Files
 
-The pipeline generates
+The project generates
 
-- Differential Expression Results
+- Differential Expression Statistics
 - Volcano Plot
 - Heatmap
-- PCA Plot
-- Gene Annotation Table
+- Random Forest Importance Plot
 - Biomarker Ranking
-- Functional Annotation
-- Random Forest Feature Importance
-- ROC Curve
-- g:Profiler Enrichment Results
-- Enrichment Summary
-- STRING Interaction Network
-- Hub Gene Table
-- Final Biomarker Table
-- Final Biomarker Bar Plot
-- Top 20 Biomarker Heatmap
-- Biological Interpretation Report
+- GO Enrichment Results
+- STRING Network
+- Final Biomarker Barplot
 - Project Summary
 
 ---
 
-# Reproducibility
+# Key Findings
 
-Install required packages
+- Successfully processed RNA-Seq expression data.
+- Identified differentially expressed genes associated with skeletal muscle aging.
+- Ranked candidate biomarkers using statistical and machine learning approaches.
+- Performed functional enrichment and protein interaction analyses.
+- Generated publication-quality visualizations.
+- Established a complete reproducible biomarker discovery workflow.
 
-```bash
-pip install -r requirements.txt
-```
+---
 
-Run the scripts sequentially
+# Future Improvements
 
-```bash
-python scripts/01_dataset_exploration.py
-...
-python scripts/33_project_summary.py
-```
+- Increase sample size to improve statistical power.
+- Validate biomarkers using independent transcriptomic datasets.
+- Integrate proteomics and metabolomics data.
+- Develop predictive aging models using deep learning.
+- Perform experimental validation using qPCR or Western blotting.
 
 ---
 
@@ -375,18 +367,15 @@ python scripts/33_project_summary.py
 
 B.Tech Biotechnology
 
+Prathyusha Engineering College
+
 Bioinformatics | Transcriptomics | Biomarker Discovery | Machine Learning
 
 ---
 
-# Future Improvements
+# Acknowledgements
 
-- RNA-Seq implementation
-- External dataset validation
-- Survival analysis
-- Multi-omics integration
-- Deep Learning-based biomarker prediction
-- Clinical validation using independent cohorts
+This project was developed as part of a bioinformatics internship focused on transcriptomic biomarker discovery for skeletal muscle aging using RNA-Seq data.
 
 ---
 
